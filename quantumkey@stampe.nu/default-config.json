@@ -1,0 +1,64 @@
+{
+  "type": "group",
+  "actions": [
+    {
+      "key": "o",
+      "type": "group",
+      "label": "Open app",
+      "actions": [
+        { "key": "f", "type": "application", "value": "org.gnome.Nautilus.desktop" },
+        { "key": "s", "type": "application", "value": "org.gnome.Settings.desktop" },
+        { "key": "c", "type": "application", "value": "org.gnome.Calendar.desktop" },
+        { "key": "t", "type": "application", "value": "org.gnome.TextEditor.desktop" }
+      ]
+    },
+    {
+      "key": "f",
+      "type": "group",
+      "label": "Folders",
+      "actions": [
+        { "key": "h", "type": "folder", "value": "~", "label": "Home" },
+        { "key": "d", "type": "folder", "value": "~/Documents", "label": "Documents" },
+        { "key": "m", "type": "folder", "value": "~/Music", "label": "Music" },
+        { "key": "p", "type": "folder", "value": "~/Pictures", "label": "Pictures" },
+        { "key": "v", "type": "folder", "value": "~/Videos", "label": "Videos" }
+      ]
+    },
+    {
+      "key": "w",
+      "type": "group",
+      "label": "Web",
+      "actions": [
+        { "key": "g", "type": "url", "value": "https://github.com", "label": "GitHub" },
+        { "key": "e", "type": "url", "value": "https://extensions.gnome.org", "label": "GNOME Extensions" },
+        { "key": "y", "type": "url", "value": "https://youtube.com/", "label": "YouTube" }
+      ]
+    },
+    {
+      "key": "s",
+      "type": "group",
+      "label": "System",
+      "actions": [
+        { "key": "a", "type": "shell", "value": "show-apps" },
+        { "key": "q", "type": "shell", "value": "quick-settings" },
+        { "key": "l", "type": "command", "value": "loginctl lock-session", "label": "Lock screen" },
+        { "key": "s", "type": "command", "value": "systemctl suspend", "label": "Suspend" },
+        { "key": "o", "type": "command", "value": "gnome-session-quit --logout", "label": "Log out" },
+        { "key": "r", "type": "command", "value": "gnome-session-quit --reboot", "label": "Restart" },
+        { "key": "p", "type": "command", "value": "gnome-session-quit --power-off", "label": "Power off" }
+      ]
+    },
+    {
+      "key": "q",
+      "type": "group",
+      "label": "QuantumKey",
+      "actions": [
+        { "key": "s", "type": "command", "value": "gnome-extensions prefs quantumkey@stampe.nu", "label": "Settings" },
+        { "key": "c", "type": "folder", "value": "~/.config/quantumkey", "label": "Config file" },
+        { "key": "g", "type": "url", "value": "https://github.com/NRaabjerg/QuantumKey", "label": "Github page" }
+      ]
+    },
+    { "key": "right", "type": "shell", "value": "workspace-next" },
+    { "key": "left", "type": "shell", "value": "workspace-previous" }
+  ]
+}

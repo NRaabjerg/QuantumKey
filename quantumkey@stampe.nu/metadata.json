@@ -1,0 +1,12 @@
+{
+  "uuid": "quantumkey@stampe.nu",
+  "name": "QuantumKey",
+  "description": "A Leader Key style launcher. Open apps, folders, websites and more with the power of keyboard combos.",
+  "shell-version": ["49", "50", "51"],
+  "settings-schema": "org.gnome.shell.extensions.quantumkey",
+  "url": "https://github.com/NRaabjerg/QuantumKey",
+  "version-name": "0.1",
+  "donations": {
+    "kofi": "stampemedia"
+  }
+}

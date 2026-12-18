@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<schemalist>
+  <schema
+        id="org.gnome.shell.extensions.quantumkey"
+        path="/org/gnome/shell/extensions/quantumkey/"
+    >
+    <key name="activate-key" type="as">
+      <default><![CDATA[['<Alt>q']]]></default>
+      <summary>QuantumKey shortcut</summary>
+      <description>The shortcut that opens the QuantumKey overlay.</description>
+    </key>
+    <key name="theme" type="s">
+      <choices>
+        <choice value="breadcrumbs" />
+        <choice value="breadcrumbs-mono" />
+        <choice value="mystery-box" />
+      </choices>
+      <default>'breadcrumbs'</default>
+      <summary>Overlay theme</summary>
+    </key>
+    <key name="accent-color" type="s">
+      <default>'#7EA1FF'</default>
+      <summary>Accent color</summary>
+      <description
+            >Hex color used for keys and highlights in every theme.</description>
+    </key>
+  </schema>
+</schemalist>
