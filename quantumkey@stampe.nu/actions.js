@@ -5,7 +5,6 @@ import Shell from "gi://Shell";
 
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as SystemActions from "resource:///org/gnome/shell/misc/systemActions.js";
-import { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 
 import { icon } from "./icons.js";
 import { SHELL_ACTIONS } from "./shellActions.js";
@@ -37,7 +36,7 @@ const SHELL_RUNNERS = {
   "switch-user": () => SystemActions.getDefault().activateSwitchUser(),
 
   // QuantumKey
-  "quantumkey-settings": () => Extension.lookupByURL(import.meta.url).openPreferences(),
+  "quantumkey-settings": (extension) => extension.openPreferences(),
 
   // Workspaces
   "workspace-next": () => switchWorkspace(Meta.MotionDirection.RIGHT),
@@ -105,7 +104,7 @@ function lookupApp(id) {
   return apps.lookup_app(id) ?? apps.lookup_app(`${id}.desktop`);
 }
 
-export function runAction(node) {
+export function runAction(node, extension) {
   const context = global.create_app_launch_context(0, -1);
 
   switch (node.type) {
@@ -135,7 +134,7 @@ export function runAction(node) {
       );
       break;
     case "shell":
-      SHELL_RUNNERS[node.value]();
+      SHELL_RUNNERS[node.value](extension);
       break;
   }
 }

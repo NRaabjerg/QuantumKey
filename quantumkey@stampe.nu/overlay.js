@@ -39,7 +39,7 @@ function keyContent(key, iconClass) {
 
 export const Overlay = GObject.registerClass(
   class QuantumKeyOverlay extends St.Widget {
-    _init(settings) {
+    _init(settings, extension) {
       super._init({
         style_class: "qk-backdrop",
         reactive: true,
@@ -48,6 +48,7 @@ export const Overlay = GObject.registerClass(
       });
 
       this._settings = settings;
+      this._extension = extension; // passed on to runAction()
       // GNOME's own font settings (the ones in GNOME Tweaks / Settings).
       this._interfaceSettings = new Gio.Settings({
         schema_id: "org.gnome.desktop.interface",
@@ -227,7 +228,7 @@ export const Overlay = GObject.registerClass(
 
       this.close();
       try {
-        runAction(node);
+        runAction(node, this._extension);
       } catch (e) {
         Main.notifyError("QuantumKey", e.message);
       }
