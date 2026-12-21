@@ -119,7 +119,8 @@ function stringify(node, indent) {
   return `{\n${lines.join(",\n")}\n${indent}}`;
 }
 
-// First run - copy example config
+// First run - copy default-config.json to ~/.config/quantumkey/config.json
+// Only a starting example. After this the user's config.json is used
 async function copyDefaultConfig(extensionPath) {
   const source = Gio.File.new_for_path(`${extensionPath}/default-config.json`);
   const [bytes] = await source.load_contents_async(null);
