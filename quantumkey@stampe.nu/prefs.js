@@ -94,7 +94,7 @@ export default class QuantumKeyPreferences extends ExtensionPreferences {
 
     const kofi = this.metadata.donations?.kofi;
     if (kofi) {
-      const kofiButton = new Gtk.Button({ label: "♥ Support on Ko-fi" });
+      const kofiButton = new Gtk.Button({ label: "Support on Ko-fi" });
       kofiButton.connect("clicked", () => openUri(`https://ko-fi.com/${kofi}`));
       buttons.append(kofiButton);
     }

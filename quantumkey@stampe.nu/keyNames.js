@@ -1,16 +1,17 @@
 // Named keys allowed in "key"
+// glyph is accepted in the config ("←" = "left"). icon is used in UI
 export const KEY_NAMES = {
-  left: { glyph: "←", keysyms: ["Left", "KP_Left"] },
-  right: { glyph: "→", keysyms: ["Right", "KP_Right"] },
-  up: { glyph: "↑", keysyms: ["Up", "KP_Up"] },
-  down: { glyph: "↓", keysyms: ["Down", "KP_Down"] },
-  space: { glyph: "␣", keysyms: ["space", "KP_Space"] },
-  enter: { glyph: "↵", keysyms: ["Return", "KP_Enter"] },
-  tab: { glyph: "⇥", keysyms: ["Tab", "ISO_Left_Tab"] },
-  delete: { glyph: "⌦", keysyms: ["Delete", "KP_Delete"] },
+  left: { glyph: "←", icon: "qk-key-left-symbolic", keysyms: ["Left", "KP_Left"] },
+  right: { glyph: "→", icon: "qk-key-right-symbolic", keysyms: ["Right", "KP_Right"] },
+  up: { glyph: "↑", icon: "qk-key-up-symbolic", keysyms: ["Up", "KP_Up"] },
+  down: { glyph: "↓", icon: "qk-key-down-symbolic", keysyms: ["Down", "KP_Down"] },
+  space: { glyph: "␣", icon: "qk-key-space-symbolic", keysyms: ["space", "KP_Space"] },
+  enter: { glyph: "↵", icon: "qk-key-enter-symbolic", keysyms: ["Return", "KP_Enter"] },
+  tab: { glyph: "⇥", icon: "qk-key-tab-symbolic", keysyms: ["Tab", "ISO_Left_Tab"] },
+  delete: { glyph: "⌦", icon: "qk-key-delete-symbolic", keysyms: ["Delete", "KP_Delete"] },
 };
 for (let i = 1; i <= 12; i++) {
-  KEY_NAMES[`f${i}`] = { glyph: `F${i}`, keysyms: [`F${i}`] };
+  KEY_NAMES[`F${i}`] = { glyph: `f${i}`, keysyms: [`F${i}`] };
 }
 
 export const RESERVED_KEYS = {
@@ -28,9 +29,9 @@ export function normalizeKey(key) {
   return named ?? key;
 }
 
-// Glyphs to show ("←" = "left")
-export function keyGlyph(key) {
-  return KEY_NAMES[normalizeKey(key)]?.glyph ?? key;
+// Icon name for a keys with an icon
+export function keyIcon(key) {
+  return KEY_NAMES[normalizeKey(key)]?.icon ?? null;
 }
 
 export function isReservedKey(key) {

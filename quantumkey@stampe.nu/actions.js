@@ -4,7 +4,9 @@ import Meta from "gi://Meta";
 import Shell from "gi://Shell";
 
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
+import * as SystemActions from "resource:///org/gnome/shell/misc/systemActions.js";
 
+import { icon } from "./icons.js";
 import { SHELL_ACTIONS } from "./shellActions.js";
 
 // prettier-ignore
@@ -24,6 +26,14 @@ const SHELL_RUNNERS = {
   "window-center": () => withWindow(centerWindow),
   "move-window-next": () => moveWindow(Meta.MotionDirection.RIGHT),
   "move-window-previous": () => moveWindow(Meta.MotionDirection.LEFT),
+
+  // Session
+  "lock-screen": () => SystemActions.getDefault().activateLockScreen(),
+  "suspend": () => SystemActions.getDefault().activateSuspend(),
+  "restart": () => SystemActions.getDefault().activateRestart(),
+  "power-off": () => SystemActions.getDefault().activatePowerOff(),
+  "log-out": () => SystemActions.getDefault().activateLogout(),
+  "switch-user": () => SystemActions.getDefault().activateSwitchUser(),
 
   // Workspaces
   "workspace-next": () => switchWorkspace(Meta.MotionDirection.RIGHT),
@@ -113,7 +123,8 @@ export function runAction(node) {
       break;
     }
     case "command":
-      // Runs with the Shell's environment, not your terminal's PATH.
+      // "command" type runs a command from the users config.json
+      // Runs with the Shell's environment, not your terminal's PATH
       Gio.Subprocess.new(
         ["/bin/sh", "-c", node.value],
         Gio.SubprocessFlags.NONE,
@@ -130,21 +141,18 @@ export function describe(node) {
     const app = lookupApp(node.value);
     return {
       label: node.label ?? app?.get_name() ?? node.value,
-      gicon: app?.get_icon() ?? null,
-      iconName: app ? null : "dialog-warning-symbolic",
+      gicon: app?.get_icon() ?? icon("dialog-warning-symbolic"),
     };
   }
   if (node.type === "shell") {
     const action = SHELL_ACTIONS[node.value];
     return {
       label: node.label ?? action.label,
-      gicon: null,
-      iconName: action.icon,
+      gicon: icon(action.icon),
     };
   }
   return {
     label: node.label ?? node.value ?? node.key,
-    gicon: null,
-    iconName: TYPE_ICONS[node.type],
+    gicon: icon(TYPE_ICONS[node.type]),
   };
 }

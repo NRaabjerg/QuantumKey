@@ -21,6 +21,14 @@ export const SHELL_ACTIONS = {
   "move-window-next": { label: "Move window to next workspace", icon: "go-last-symbolic" },
   "move-window-previous": { label: "Move window to previous workspace", icon: "go-first-symbolic" },
 
+  // Session
+  "lock-screen": { label: "Lock screen", icon: "system-lock-screen-symbolic" },
+  "suspend": { label: "Suspend", icon: "qk-suspend-symbolic" },
+  "restart": { label: "Restart…", icon: "system-reboot-symbolic" },
+  "power-off": { label: "Power off…", icon: "system-shutdown-symbolic" },
+  "log-out": { label: "Log out…", icon: "system-log-out-symbolic" },
+  "switch-user": { label: "Switch user", icon: "system-switch-user-symbolic" },
+
   // Workspaces
   "workspace-next": { label: "Next workspace", icon: "go-next-symbolic" },
   "workspace-previous": { label: "Previous workspace", icon: "go-previous-symbolic" },
