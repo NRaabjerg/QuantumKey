@@ -5,6 +5,7 @@ import Shell from "gi://Shell";
 
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import * as SystemActions from "resource:///org/gnome/shell/misc/systemActions.js";
+import { Extension } from "resource:///org/gnome/shell/extensions/extension.js";
 
 import { icon } from "./icons.js";
 import { SHELL_ACTIONS } from "./shellActions.js";
@@ -34,6 +35,9 @@ const SHELL_RUNNERS = {
   "power-off": () => SystemActions.getDefault().activatePowerOff(),
   "log-out": () => SystemActions.getDefault().activateLogout(),
   "switch-user": () => SystemActions.getDefault().activateSwitchUser(),
+
+  // QuantumKey
+  "quantumkey-settings": () => Extension.lookupByURL(import.meta.url).openPreferences(),
 
   // Workspaces
   "workspace-next": () => switchWorkspace(Meta.MotionDirection.RIGHT),

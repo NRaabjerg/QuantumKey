@@ -29,6 +29,9 @@ export const SHELL_ACTIONS = {
   "log-out": { label: "Log out…", icon: "system-log-out-symbolic" },
   "switch-user": { label: "Switch user", icon: "system-switch-user-symbolic" },
 
+  // QuantumKey
+  "quantumkey-settings": { label: "QuantumKey settings", icon: "preferences-system-symbolic" },
+
   // Workspaces
   "workspace-next": { label: "Next workspace", icon: "go-next-symbolic" },
   "workspace-previous": { label: "Previous workspace", icon: "go-previous-symbolic" },

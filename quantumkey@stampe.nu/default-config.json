@@ -52,7 +52,7 @@
       "type": "group",
       "label": "QuantumKey",
       "actions": [
-        { "key": "s", "type": "command", "value": "gnome-extensions prefs quantumkey@stampe.nu", "label": "Settings" },
+        { "key": "s", "type": "shell", "value": "quantumkey-settings", "label": "Settings" },
         { "key": "c", "type": "folder", "value": "~/.config/quantumkey", "label": "Config file" },
         { "key": "g", "type": "url", "value": "https://github.com/NRaabjerg/QuantumKey", "label": "Github page" }
       ]
