@@ -11,7 +11,7 @@ export default class QuantumKeyExtension extends Extension {
   enable() {
     this._settings = this.getSettings();
 
-    this._overlay = new Overlay(this._settings);
+    this._overlay = new Overlay(this._settings, this);
     Main.layoutManager.uiGroup.add_child(this._overlay);
 
     this._overlay.leaderAction = Main.wm.addKeybinding(

@@ -41,11 +41,10 @@
       "actions": [
         { "key": "a", "type": "shell", "value": "show-apps" },
         { "key": "q", "type": "shell", "value": "quick-settings" },
-        { "key": "l", "type": "command", "value": "loginctl lock-session", "label": "Lock screen" },
-        { "key": "s", "type": "command", "value": "systemctl suspend", "label": "Suspend" },
-        { "key": "o", "type": "command", "value": "gnome-session-quit --logout", "label": "Log out" },
-        { "key": "r", "type": "command", "value": "gnome-session-quit --reboot", "label": "Restart" },
-        { "key": "p", "type": "command", "value": "gnome-session-quit --power-off", "label": "Power off" }
+        { "key": "l", "type": "shell", "value": "lock-screen" },
+        { "key": "s", "type": "shell", "value": "suspend" },
+        { "key": "r", "type": "shell", "value": "restart" },
+        { "key": "p", "type": "shell", "value": "power-off" }
       ]
     },
     {
@@ -53,7 +52,7 @@
       "type": "group",
       "label": "QuantumKey",
       "actions": [
-        { "key": "s", "type": "command", "value": "gnome-extensions prefs quantumkey@stampe.nu", "label": "Settings" },
+        { "key": "s", "type": "shell", "value": "quantumkey-settings", "label": "Settings" },
         { "key": "c", "type": "folder", "value": "~/.config/quantumkey", "label": "Config file" },
         { "key": "g", "type": "url", "value": "https://github.com/NRaabjerg/QuantumKey", "label": "Github page" }
       ]

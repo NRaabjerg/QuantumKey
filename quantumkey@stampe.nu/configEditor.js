@@ -9,8 +9,9 @@ import GObject from "gi://GObject";
 import Gtk from "gi://Gtk";
 
 import { loadConfig, saveConfig } from "./config.js";
+import { icon } from "./icons.js";
 import { SHELL_ACTIONS } from "./shellActions.js";
-import { keyGlyph, keyvalNames, normalizeKey } from "./keyNames.js";
+import { keyIcon, keyvalNames, normalizeKey } from "./keyNames.js";
 
 const TYPES = {
   application: {
@@ -34,6 +35,18 @@ function installedApps() {
       .map((app) => [app.get_id(), app]),
   );
   return apps;
+}
+
+// Key badge icon for named keys
+function keyBadge(key) {
+  const iconName = keyIcon(key);
+  return iconName
+    ? new Gtk.Image({ gicon: icon(iconName) })
+    : new Gtk.Label({
+        label: normalizeKey(key),
+        width_chars: 2,
+        css_classes: ["monospace", "heading"],
+      });
 }
 
 function findApp(id) {
@@ -105,7 +118,7 @@ export class ConfigEditor {
     toolbar.add_top_bar(new Adw.HeaderBar());
 
     const navPage = new Adw.NavigationPage({
-      title: node.label ?? keyGlyph(node.key),
+      title: node.label ?? node.key,
       child: toolbar,
     });
     navPage.connect("hidden", () => parentView.refresh());
@@ -155,6 +168,9 @@ class GroupView {
   refresh() {
     for (const row of this._rows) this.widget.remove(row);
     this._rows = [];
+    this._badgeWidths = new Gtk.SizeGroup({
+      mode: Gtk.SizeGroupMode.HORIZONTAL,
+    });
 
     const rows = this._group.actions.length
       ? this._group.actions.map((node) => this._makeRow(node))
@@ -181,7 +197,7 @@ class GroupView {
         app?.get_display_name() ??
         shellAction?.label ??
         node.value ??
-        keyGlyph(node.key),
+        node.key,
       subtitle:
         node.type === "group"
           ? `Group · ${node.actions.length} actions`
@@ -192,19 +208,14 @@ class GroupView {
 
     this._makeDraggable(row, node);
 
+    const badge = keyBadge(node.key);
+    this._badgeWidths.add_widget(badge);
+    row.add_prefix(badge);
     row.add_prefix(
-      new Gtk.Label({
-        label: keyGlyph(node.key),
-        width_chars: 2,
-        css_classes: ["monospace", "heading"],
+      new Gtk.Image({
+        gicon:
+          app?.get_icon() ?? icon(shellAction?.icon ?? TYPES[node.type].icon),
       }),
-    );
-    row.add_prefix(
-      app
-        ? new Gtk.Image({ gicon: app.get_icon() })
-        : new Gtk.Image({
-            icon_name: shellAction?.icon ?? TYPES[node.type].icon,
-          }),
     );
 
     const editButton = new Gtk.Button({
@@ -391,23 +402,23 @@ function keyInput(dialog, initial, usedKeys) {
   let listening = false;
   let changed = () => {};
 
-  const badge = new Gtk.Label();
-  const editIcon = new Gtk.Image({ icon_name: "document-edit-symbolic" });
   const row = new Adw.ActionRow({
     title: "Key",
     activatable: true,
     use_markup: false,
   });
-  row.add_suffix(badge);
-  row.add_suffix(editIcon);
+  const slot = new Adw.Bin();
+  row.add_suffix(slot);
 
   const show = (problem = null) => {
-    // No key yet: only the edit icon. Listening: dim text like an empty field
-    editIcon.visible = !listening && !key;
-    badge.visible = !editIcon.visible;
-    badge.label = listening ? "Press a key" : keyGlyph(key ?? "");
-    badge.css_classes = listening ? ["dim-label"] : ["monospace", "heading"];
-    row.subtitle = problem ?? (listening ? "Esc to cancel" : ""); // Empty hides it
+    if (listening)
+      slot.child = new Gtk.Label({
+        label: "Press a key",
+        css_classes: ["dim-label"],
+      });
+    else if (key) slot.child = keyBadge(key);
+    else slot.child = new Gtk.Image({ icon_name: "document-edit-symbolic" });
+    row.subtitle = problem ?? (listening ? "Esc to cancel" : "");
     if (problem) row.add_css_class("error");
     else row.remove_css_class("error");
   };
@@ -444,7 +455,7 @@ function keyInput(dialog, initial, usedKeys) {
     if (pressed.problem) {
       show(pressed.problem);
     } else if (usedKeys.includes(normalizeKey(pressed.key))) {
-      show(`${keyGlyph(pressed.key)} is already used in this group`);
+      show("This key is already used in this group");
     } else {
       key = pressed.key;
       stopListening();
@@ -497,9 +508,8 @@ function keyFromPress(keyval, state) {
     state &
     Gtk.accelerator_get_default_mod_mask() &
     ~Gdk.ModifierType.SHIFT_MASK;
-  if (mods) return { problem: "Single keys only, without Ctrl, Alt or Super" };
-  if (keyval === Gdk.KEY_BackSpace)
-    return { problem: "Backspace is reserved (it goes back a level)" };
+  if (mods) return { problem: "Single key only" };
+  if (keyval === Gdk.KEY_BackSpace) return { problem: "Backspace is reserved" };
 
   const named = NAMED_KEYS.get(keyval);
   if (named) return { key: named };

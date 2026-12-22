@@ -10,7 +10,8 @@ import Shell from "gi://Shell";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 
 import { describe, runAction } from "./actions.js";
-import { keyGlyph, keyvalNames, normalizeKey } from "./keyNames.js";
+import { icon } from "./icons.js";
+import { keyIcon, keyvalNames, normalizeKey } from "./keyNames.js";
 
 // Key code -> key name
 const NAMED_KEYS = keyvalNames(Clutter);
@@ -24,9 +25,21 @@ function withAlpha(hex, alpha) {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+// Icon for named keys, text for the rest
+function keyContent(key, iconClass) {
+  const center = {
+    x_align: Clutter.ActorAlign.CENTER,
+    y_align: Clutter.ActorAlign.CENTER,
+  };
+  const iconName = keyIcon(key);
+  return iconName
+    ? new St.Icon({ style_class: iconClass, gicon: icon(iconName), ...center })
+    : new St.Label({ text: normalizeKey(key), ...center });
+}
+
 export const Overlay = GObject.registerClass(
   class QuantumKeyOverlay extends St.Widget {
-    _init(settings) {
+    _init(settings, extension) {
       super._init({
         style_class: "qk-backdrop",
         reactive: true,
@@ -35,6 +48,7 @@ export const Overlay = GObject.registerClass(
       });
 
       this._settings = settings;
+      this._extension = extension; // passed on to runAction()
       // GNOME's own font settings (the ones in GNOME Tweaks / Settings).
       this._interfaceSettings = new Gio.Settings({
         schema_id: "org.gnome.desktop.interface",
@@ -53,7 +67,7 @@ export const Overlay = GObject.registerClass(
       this.add_child(this._panel);
 
       // Breadcrumbs ("QuantumKey › Open app")
-      this._title = new St.Label({ style_class: "qk-title" });
+      this._title = new St.BoxLayout({ style_class: "qk-title" });
       this._panel.add_child(this._title);
 
       // One row per action in the current group
@@ -64,7 +78,7 @@ export const Overlay = GObject.registerClass(
       this._panel.add_child(this._list);
 
       // Mystery Box (shows only last keystroke)
-      this._glyph = new St.Label({
+      this._glyph = new St.Bin({
         style_class: "qk-glyph",
         x_align: Clutter.ActorAlign.CENTER,
         y_align: Clutter.ActorAlign.CENTER,
@@ -140,15 +154,34 @@ export const Overlay = GObject.registerClass(
       this._list.visible = !mystery;
       this._glyph.visible = mystery;
       if (mystery) {
-        const atRoot = this._stack.length === 1;
-        this._glyph.text = atRoot ? "●" : keyGlyph(group.key);
-        this._glyph.style = atRoot ? `color: ${this._accent};` : null;
+        this._glyph.child =
+          this._stack.length === 1
+            ? new St.Icon({
+                style_class: "qk-glyph-icon",
+                style: `color: ${this._accent};`,
+                gicon: icon("qk-dot-symbolic"),
+              })
+            : keyContent(group.key, "qk-glyph-icon");
         return;
       }
 
-      this._title.text = this._stack
-        .map((g) => g.label ?? "QuantumKey")
-        .join("  ›  ");
+      this._title.destroy_all_children();
+      this._stack.forEach((g, i) => {
+        if (i > 0)
+          this._title.add_child(
+            new St.Icon({
+              style_class: "qk-title-separator",
+              icon_name: "pan-end-symbolic",
+              y_align: Clutter.ActorAlign.CENTER,
+            }),
+          );
+        this._title.add_child(
+          new St.Label({
+            text: g.label ?? "QuantumKey",
+            y_align: Clutter.ActorAlign.CENTER,
+          }),
+        );
+      });
 
       this._list.destroy_all_children();
       for (const node of group.actions)
@@ -162,18 +195,17 @@ export const Overlay = GObject.registerClass(
       if (node.type === "group") row.add_style_class_name("qk-row-group");
 
       row.add_child(
-        new St.Label({
+        new St.Bin({
           style_class: "qk-key",
           style: `${this._fontStyle} color: ${this._accent};`,
-          text: keyGlyph(node.key),
           y_align: Clutter.ActorAlign.CENTER,
+          child: keyContent(node.key, "qk-key-icon"),
         }),
       );
       row.add_child(
         new St.Icon({
           style_class: "qk-icon",
           gicon: info.gicon,
-          icon_name: info.iconName,
         }),
       );
       row.add_child(
@@ -196,7 +228,7 @@ export const Overlay = GObject.registerClass(
 
       this.close();
       try {
-        runAction(node);
+        runAction(node, this._extension);
       } catch (e) {
         Main.notifyError("QuantumKey", e.message);
       }
