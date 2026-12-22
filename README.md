@@ -17,6 +17,7 @@
   <a href="https://www.gnome.org"><img src="https://img.shields.io/badge/GNOME_Shell-49--51-7EA1FF?style=flat-square&logo=gnome&logoColor=F5F5F5&labelColor=21252B" alt="GNOME Shell 49–51"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--2.0--or--later-7EA1FF?style=flat-square&labelColor=21252B" alt="License: GPL-2.0-or-later"></a>
   <br>
+  <a href="https://extensions.gnome.org/extension/12402/quantumkey/"><img src="https://img.shields.io/badge/Install%20from-extensions.gnome.org-7EA1FF?style=for-the-badge&logo=Gnome&logoColor=F5F5F5&labelColor=21252B" alt="Install from extensions.gnome.org"></a>
 </p>
 
 <p align="center">
@@ -29,6 +30,16 @@ QuantumKey reads the same `config.json` structure. Just swap macOS app paths wit
 ---
 
 ## Install
+
+You can install QuantumKey from [extensions.gnome.org](https://extensions.gnome.org/extension/12402/quantumkey/) to get automatic updates.
+
+Alternatively, search for **QuantumKey** in [Extension Manager](https://flathub.org/apps/com.mattjakeman.ExtensionManager).
+
+<p align="center">
+  <a href="https://extensions.gnome.org/extension/12402/quantumkey/"><img src="https://img.shields.io/badge/Install%20from-extensions.gnome.org-7EA1FF?style=for-the-badge&logo=Gnome&logoColor=F5F5F5&labelColor=21252B" alt="Install from extensions.gnome.org"></a>
+</p>
+
+### Install manually
 
 Download `quantumkey@stampe.nu.zip` from the [latest release](https://github.com/NRaabjerg/QuantumKey/releases/latest), then run:
 
@@ -89,7 +100,7 @@ Here's an example:
 | `folder`      | Folder path, e.g. `~/Documents`                                                         | Opens the folder in your default file manager.                    |
 | `url`         | Any URL, e.g. `https://github.com` or `mailto:me@example.com`                           | Opens it in the default app for that link, usually your browser.  |
 | `command`     | Shell command, e.g. `notify-send Hello`                                                 | Runs it with `/bin/sh -c` in the background, without a window.    |
-| `shell`       | GNOME Shell action, e.g. `show-apps` (see list below)                                   | Controls GNOME Shell: the overview, windows, workspaces and more. |
+| `shell`       | GNOME Shell action, e.g. `show-apps`                                   | Controls GNOME Shell: the overview, windows, workspaces and more. |
 | `group`       | No `value`. Has its own `actions` list instead.                                         | Shows the next layer of keys.                                     |
 
 > `label` is optional on every entry. If you leave it out, apps show their own name.
